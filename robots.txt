@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /amostra/caderno-c5-cuidado-que-conta.pdf
 Sitemap: https://cuidadoqueconta.com.br/sitemap.xml
