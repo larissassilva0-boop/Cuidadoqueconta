@@ -66,8 +66,8 @@ h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 h2{font-size:clamp(24px,3.4vw,33px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 p{margin:0}
-.secao{padding:64px 0}
-.secao--curta{padding:44px 0}
+.secao{padding-top:64px;padding-bottom:64px}
+.secao--curta{padding-top:44px;padding-bottom:44px}
 .olho{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bordo)}
 .banda--bordo .olho{color:#F0CBD7}
 .lede{font-size:19px;color:var(--cinza);max-width:62ch}
@@ -203,7 +203,7 @@ footer a{color:#fff}
   .autora{grid-template-columns:1fr;gap:20px}
   .video-bloco{grid-template-columns:1fr;gap:28px;justify-items:center}
   .video{max-width:330px}
-  .secao{padding:48px 0}
+  .secao{padding-top:48px;padding-bottom:48px}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -367,6 +367,25 @@ footer a{color:#fff}
       <div class="card"><h3>Calculadora de impacto financeiro</h3><p>Relaciona o conceito de cada indicador com o cofinanciamento, para dimensionar o que está em jogo.</p></div>
     </div>
   </div>
+</section>
+
+<!-- ============ AMOSTRA ============ -->
+<!-- Entra antes dos preços: pega quem ainda não está pronto para comprar e
+     prova o material em vez de descrever. O picote fecha em branco porque a
+     banda seguinte é branca, e não cor de papel. -->
+<section class="banda banda--bordo" id="amostra">
+  <div class="wrap secao--curta grade g2" style="align-items:center;gap:36px">
+    <div class="pilha">
+      <span class="olho">Amostra gratuita</span>
+      <h2>Antes de comprar, leia um caderno inteiro.</h2>
+      <p class="lede">O caderno do C5, cuidado da pessoa com hipertensão, é um dos sete e sai de graça. As mesmas 11 páginas e a mesma estrutura dos outros seis: as boas práticas com o valor em pontos, onde registrar cada uma, o que anula o registro e as faixas de conceito.</p>
+    </div>
+    <div class="pilha" style="align-items:flex-start;gap:14px">
+      <a class="btn btn--p" href="/amostra/">Quero o caderno do C5 de graça</a>
+      <p style="font-size:14.5px;color:#F6E2E8;margin:0">São quatro perguntas e o PDF abre na hora. Receber novidades por e-mail é opcional.</p>
+    </div>
+  </div>
+  <div class="picote" aria-hidden="true" style="background:radial-gradient(circle at 13px 0,var(--paper-2) 12px,transparent 12.6px) 0 0/26px 14px repeat-x"></div>
 </section>
 
 <!-- ============ PLANOS ============ -->
