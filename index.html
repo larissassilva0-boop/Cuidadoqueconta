@@ -171,8 +171,14 @@ table.nota .n{text-align:right}
 /* por que / régua dos pesos */
 .porque .wrap{display:flex;flex-direction:column;gap:48px}
 .cabeca{display:flex;flex-direction:column;gap:18px;max-width:760px}
+.problema{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.ilu-grande{width:100%;height:auto;border-radius:12px;display:block}
+.tres div{display:flex;flex-direction:column}
+.ilu-ponto{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;border-radius:10px;margin-bottom:18px;display:block}
+.tres h3{margin-top:0}
+.ilu-autora{width:100%;height:auto;border-radius:12px;display:block}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.tres div{border-top:3px solid var(--bordo);padding-top:16px}
+.tres div{padding-top:0}
 .tres h3{font-size:22px}
 .tres p{color:var(--cinza);font-size:16px;margin-top:8px}
 
@@ -248,7 +254,7 @@ table.comp td.txt{font-size:14px;font-weight:600}
 .caixa h3{font-size:22px;color:var(--bordo-esc)}
 
 /* quem faz */
-.autora .wrap{display:grid;grid-template-columns:128px minmax(0,1fr);gap:40px;align-items:start}
+.autora .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
 .selo-a{width:128px;height:128px;border-radius:50%;background:var(--bordo);display:grid;place-items:center}
 .selo-a svg{width:70px;height:70px}
 .fala{font-size:20px;line-height:1.6;max-width:60ch}
@@ -283,7 +289,7 @@ footer .marca b em{color:#fff}
 @media (max-width:960px){
   section{padding-block:64px}
   .hero{padding-block:40px 72px}
-  .pac-topo,.hero .wrap,.video-bloco,.amostra .wrap,.fontes .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
+  .problema,.pac-topo,.hero .wrap,.video-bloco,.amostra .wrap,.fontes .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
   .video-bloco{justify-items:center}
   .video-bloco .cabeca{justify-self:stretch}
   .video{max-width:320px}
@@ -308,8 +314,8 @@ footer .marca b em{color:#fff}
   .planos{grid-template-columns:1fr}
   .regua-barra .faixa{width:calc(var(--peso) * 19% + 47%);gap:8px}
   .regua-barra span{font-size:13px}
-  .autora .wrap{grid-template-columns:1fr;gap:20px}
-  .selo-a{width:88px;height:88px}.selo-a svg{width:48px;height:48px}
+  .autora .wrap{grid-template-columns:1fr;gap:28px}
+  .ilu-ponto{aspect-ratio:16/9}
   .fala{font-size:18px}
   table.comp .col{width:74px;font-size:13px}
   table.comp th,table.comp td{padding:12px 6px}
@@ -428,21 +434,27 @@ footer .marca b em{color:#fff}
 <!-- POR QUE: o problema e a régua dos pesos, que substitui a grade dos sete cadernos -->
 <section class="porque">
   <div class="wrap">
-    <div class="cabeca">
-      <h2>O conceito chega com o quadrimestre fechado, quando já não dá para corrigir.</h2>
-      <p class="lede">O relatório mostra o percentual e não diz de quem. A equipe descobre que o indicador caiu sem saber qual registro faltou, em qual prontuário, de qual pessoa.</p>
+    <div class="problema">
+      <div class="cabeca">
+        <h2>O conceito chega com o quadrimestre fechado, quando já não dá para corrigir.</h2>
+        <p class="lede">O relatório mostra o percentual e não diz de quem. A equipe descobre que o indicador caiu sem saber qual registro faltou, em qual prontuário, de qual pessoa.</p>
+      </div>
+      <img class="ilu-grande" src="img/ampulheta.webp" width="530" height="435" loading="lazy" decoding="async" alt="">
     </div>
 
     <div class="tres">
       <div>
+        <img class="ilu-ponto" src="img/busca_ativa.webp" alt="" loading="lazy" decoding="async">
         <h3>A lista com nome</h3>
         <p>Quem está pendente e qual boa prática falta, para a equipe buscar pessoa por pessoa enquanto ainda conta.</p>
       </div>
       <div>
+        <img class="ilu-ponto" src="img/registro.webp" alt="" loading="lazy" decoding="async">
         <h3>O registro no campo certo</h3>
         <p>Para cada boa prática, o que registrar, em qual campo do prontuário e o que anula o registro feito fora do prazo.</p>
       </div>
       <div>
+        <img class="ilu-ponto" src="img/prancheta.webp" alt="" loading="lazy" decoding="async">
         <h3>O peso na nota final</h3>
         <p>Os indicadores não valem o mesmo. Cada caderno mostra quanto o seu soma ou tira da nota.</p>
       </div>
@@ -584,12 +596,7 @@ footer .marca b em{color:#fff}
 <!-- QUEM FAZ -->
 <section class="autora fundo-branco">
   <div class="wrap">
-    <div class="selo-a" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <path d="M50 8 a42 42 0 1 1 -29.7 12.3" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
-        <path d="M31 51 L45 65 L72 33" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
+    <img class="ilu-autora" src="img/reuniao.webp" width="695" height="329" loading="lazy" decoding="async" alt="Equipe de Saúde da Família reunida em volta de uma mesa, olhando juntas uma lista impressa.">
     <div>
       <h2>Feito por médica de equipe de Saúde da Família, para a própria equipe.</h2>
       <p class="fala">A planilha e os cadernos nasceram do trabalho numa equipe de Saúde da Família, em unidade rural distante da sede. O problema que eles resolvem é o que a equipe vivia: descobrir o conceito do quadrimestre quando já não dava para corrigir nada.</p>
