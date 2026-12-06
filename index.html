@@ -179,8 +179,11 @@ table.nota .n{text-align:right}
 .regua{display:flex;flex-direction:column;gap:14px}
 .regua-barra{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .regua-barra li{flex:var(--peso) 1 0;min-width:0;display:flex;flex-direction:column;gap:6px}
-.regua-barra .faixa{background:var(--cor);color:#fff;border-radius:6px;padding:14px 12px;min-height:140px;
+.regua-barra .faixa{flex:1;background:var(--cor);color:#fff;border-radius:6px;padding:14px 12px;min-height:0;overflow:hidden;
   display:flex;flex-direction:column;gap:4px}
+.regua-barra .ilu{display:block;width:calc(100% + 24px);height:150px;margin:-14px -12px 12px;object-fit:cover;object-position:center 30%;
+  border-radius:6px 6px 0 0;background:#FBF9F7}
+.regua-barra .ilu~.ico{display:none}
 .regua-barra .ico{width:34px;height:34px;margin-bottom:6px;opacity:.95}
 .regua-barra b{font-family:var(--display);font-variation-settings:"wdth" 85;font-size:26px;font-weight:800;line-height:1}
 .regua-barra span{font-size:13.5px;line-height:1.3}
@@ -201,6 +204,10 @@ table.nota .n{text-align:right}
 
 /* pacotes */
 .pacotes .wrap{display:flex;flex-direction:column;gap:40px}
+.pac-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.foto{margin:0}
+.foto img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 40px -20px rgba(26,26,46,.35)}
+.foto figcaption{font-size:12.5px;color:var(--cinza);margin-top:8px}
 .planos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .plano{border:1px solid var(--linha);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--branco)}
 .plano--destaque{background:var(--bordo);color:#fff;border-color:var(--bordo)}
@@ -276,16 +283,18 @@ footer .marca b em{color:#fff}
 @media (max-width:960px){
   section{padding-block:64px}
   .hero{padding-block:40px 72px}
-  .hero .wrap,.video-bloco,.amostra .wrap,.fontes .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
+  .pac-topo,.hero .wrap,.video-bloco,.amostra .wrap,.fontes .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
   .video-bloco{justify-items:center}
   .video-bloco .cabeca{justify-self:stretch}
   .video{max-width:320px}
   .tres{grid-template-columns:1fr;gap:24px}
   .regua-barra{flex-direction:column;gap:6px}
   .regua-barra li{flex:none;flex-direction:row;align-items:center;gap:12px}
-  .regua-barra .faixa{min-height:48px;width:calc(var(--peso) * 30% + 10%);flex-direction:row;align-items:center;gap:10px;padding:8px 12px}
+  .regua-barra .faixa{flex:0 1 auto;min-height:48px;width:calc(var(--peso) * 30% + 10%);flex-direction:row;align-items:center;gap:10px;padding:8px 12px}
   .regua-barra b{font-size:20px}
   .regua-barra .ico{width:26px;height:26px;margin:0;flex:none}
+  .regua-barra .ilu{display:none}
+  .regua-barra .ilu~.ico{display:block}
   .regua-barra small{white-space:nowrap}
 }
 @media (max-width:720px){
@@ -442,13 +451,13 @@ footer .marca b em{color:#fff}
     <div class="regua">
       <h3>Sete indicadores, sete cadernos. Três deles valem o dobro.</h3>
       <ul class="regua-barra" aria-label="Os sete indicadores e o peso de cada um na nota final">
-        <li style="--peso:1;--cor:var(--c1)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M12 11.5v5M9.5 14h5"/></svg><b>C1</b><span>Mais acesso à APS</span></div><small>peso 1</small></li>
-        <li style="--peso:2;--cor:var(--c2)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><path d="M12 6.5c0-2 1.6-3 3-2.4"/><path d="M9.6 12.4h.01M14.4 12.4h.01"/><path d="M10 15.6c1.2 1 2.8 1 4 0"/></svg><b>C2</b><span>Desenvolvimento infantil</span></div><small>peso 2</small></li>
-        <li style="--peso:2;--cor:var(--c3)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.6" r="2"/><path d="M10 7.5c-1.8 1.5-2 4.5-1 6.5"/><path d="M11.5 8c2.2.6 5 3 4.6 6-.3 2.2-2.6 3-5 2.5"/><path d="M9.5 14.5 9 20M12 17l.6 3"/></svg><b>C3</b><span>Gestação e puerpério</span></div><small>peso 2</small></li>
-        <li style="--peso:1;--cor:var(--c4)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.5"/></svg><b>C4</b><span>Pessoa com diabetes</span></div><small>peso 1</small></li>
-        <li style="--peso:1;--cor:var(--c5)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10a4 4 0 0 1 7.5-2 4 4 0 0 1 7.5 2c0 5.6-7.5 10-7.5 10z"/><path d="M5.5 12h3l1.5-2.5 2 5 1.5-2.5h5"/></svg><b>C5</b><span>Pessoa com hipertensão</span></div><small>peso 1</small></li>
-        <li style="--peso:1;--cor:var(--c6)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="4.5" r="2"/><path d="M10 7v6l-2 6.5M10 13l2.5 6.5"/><path d="M10 9l4 2"/><path d="M15.5 11v8.5"/><path d="M15.5 11c0-1.2 1.6-1.2 1.6 0"/></svg><b>C6</b><span>Pessoa idosa</span></div><small>peso 1</small></li>
-        <li style="--peso:2;--cor:var(--c7)"><div class="faixa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2.6-2.8-3.6-5-2.4-6.6.8-1.1 3.2-1.1 4.8 0 1.2 1.6.2 3.8-2.4 6.6z"/><path d="M12 12 7.5 20M12 12l4.5 8"/></svg><b>C7</b><span>Prevenção do câncer</span></div><small>peso 2</small></li>
+        <li style="--peso:1;--cor:var(--c1)"><div class="faixa"><img class="ilu" src="img/c1.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M12 11.5v5M9.5 14h5"/></svg><b>C1</b><span>Mais acesso à APS</span></div><small>peso 1</small></li>
+        <li style="--peso:2;--cor:var(--c2)"><div class="faixa"><img class="ilu" src="img/c2.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><path d="M12 6.5c0-2 1.6-3 3-2.4"/><path d="M9.6 12.4h.01M14.4 12.4h.01"/><path d="M10 15.6c1.2 1 2.8 1 4 0"/></svg><b>C2</b><span>Desenvolvimento infantil</span></div><small>peso 2</small></li>
+        <li style="--peso:2;--cor:var(--c3)"><div class="faixa"><img class="ilu" src="img/c3.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.6" r="2"/><path d="M10 7.5c-1.8 1.5-2 4.5-1 6.5"/><path d="M11.5 8c2.2.6 5 3 4.6 6-.3 2.2-2.6 3-5 2.5"/><path d="M9.5 14.5 9 20M12 17l.6 3"/></svg><b>C3</b><span>Gestação e puerpério</span></div><small>peso 2</small></li>
+        <li style="--peso:1;--cor:var(--c4)"><div class="faixa"><img class="ilu" src="img/c4.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.5"/></svg><b>C4</b><span>Pessoa com diabetes</span></div><small>peso 1</small></li>
+        <li style="--peso:1;--cor:var(--c5)"><div class="faixa"><img class="ilu" src="img/c5.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10a4 4 0 0 1 7.5-2 4 4 0 0 1 7.5 2c0 5.6-7.5 10-7.5 10z"/><path d="M5.5 12h3l1.5-2.5 2 5 1.5-2.5h5"/></svg><b>C5</b><span>Pessoa com hipertensão</span></div><small>peso 1</small></li>
+        <li style="--peso:1;--cor:var(--c6)"><div class="faixa"><img class="ilu" src="img/c6.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="4.5" r="2"/><path d="M10 7v6l-2 6.5M10 13l2.5 6.5"/><path d="M10 9l4 2"/><path d="M15.5 11v8.5"/><path d="M15.5 11c0-1.2 1.6-1.2 1.6 0"/></svg><b>C6</b><span>Pessoa idosa</span></div><small>peso 1</small></li>
+        <li style="--peso:2;--cor:var(--c7)"><div class="faixa"><img class="ilu" src="img/c7.webp" alt="" width="284" height="311" loading="lazy" decoding="async"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2.6-2.8-3.6-5-2.4-6.6.8-1.1 3.2-1.1 4.8 0 1.2 1.6.2 3.8-2.4 6.6z"/><path d="M12 12 7.5 20M12 12l4.5 8"/></svg><b>C7</b><span>Prevenção do câncer</span></div><small>peso 2</small></li>
       </ul>
       <p>A largura de cada faixa segue o peso do indicador na nota final, que soma 10. Cada caderno traz as boas práticas com os pontos, quem entra e quem sai do denominador, os prazos que invalidam o registro, as faixas de conceito e o erro que mais custa pontos.</p>
     </div>
@@ -486,9 +495,16 @@ footer .marca b em{color:#fff}
 <!-- PACOTES: os dois preços em cima e uma tabela só para o que vem em cada um -->
 <section class="pacotes fundo-branco picote" id="pacotes">
   <div class="wrap">
+    <div class="pac-topo">
     <div class="cabeca">
       <h2>Um pacote para quem atende, outro para quem responde pela unidade.</h2>
       <p class="lede">Os dois trazem os sete cadernos e os impressos. O Completo acrescenta a planilha e o material para conduzir a equipe, com uso liberado para toda a unidade.</p>
+    </div>
+    <figure class="foto">
+      <img src="img/impressos.webp" width="1080" height="720" loading="lazy" decoding="async"
+        alt="Mesa de consultório com um caderno aberto, uma pilha de cartões de bolso, uma ficha com linha de picote e um estetoscópio; na parede, um pôster.">
+      <figcaption>Imagem ilustrativa dos impressos.</figcaption>
+    </figure>
     </div>
 
     <div class="planos">
